@@ -316,4 +316,5 @@ export interface IRoomsModel extends IBaseModel<IRoom> {
 	markRolePrioritesCreatedForRoom(rid: IRoom['_id'], version: number): Promise<UpdateResult>;
 	hasCreatedRolePrioritiesForRoom(rid: IRoom['_id'], syncVersion: number): Promise<number>;
 	countDistinctFederationRoomsExcluding(serverNames?: string[]): Promise<string[]>;
+	removeUserReferenceFromDMsById(roomId: string, username: string, userId: string): Promise<UpdateResult>;
 }

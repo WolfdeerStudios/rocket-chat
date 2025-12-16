@@ -27,7 +27,6 @@ export const performUserRemoval = async function (room: IRoom, user: IUser, opti
 	await beforeLeaveRoomCallback.run(user, room);
 
 	if (subscription) {
-		const removedUser = user;
 		if (options?.byUser) {
 			const extraData = {
 				u: options.byUser,
@@ -39,11 +38,11 @@ export const performUserRemoval = async function (room: IRoom, user: IUser, opti
 				await Message.saveSystemMessage('ru', room._id, user.username || '', user, extraData);
 			}
 		} else if (subscription.status === 'INVITED') {
-			await Message.saveSystemMessage('uir', room._id, removedUser.username || '', removedUser);
+			await Message.saveSystemMessage('uir', room._id, user.username || '', user);
 		} else if (room.teamMain) {
-			await Message.saveSystemMessage('ult', room._id, removedUser.username || '', removedUser);
+			await Message.saveSystemMessage('ult', room._id, user.username || '', user);
 		} else {
-			await Message.saveSystemMessage('ul', room._id, removedUser.username || '', removedUser);
+			await Message.saveSystemMessage('ul', room._id, user.username || '', user);
 		}
 	}
 
@@ -62,6 +61,11 @@ export const performUserRemoval = async function (room: IRoom, user: IUser, opti
 
 	if (room.encrypted && settings.get('E2E_Enable')) {
 		await Rooms.removeUsersFromE2EEQueueByRoomId(room._id, [user._id]);
+	}
+
+	// remove references to the user in direct message rooms
+	if (room.t === 'd') {
+		await Rooms.removeUserReferenceFromDMsById(room._id, user.username, user._id);
 	}
 
 	void notifyOnRoomChangedById(room._id);
