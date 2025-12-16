@@ -41,7 +41,7 @@ export default {
 	silent: false,
 	reporters: [
 		'default',
-		...(process.env.QASE_TESTOPS_JEST_API_TOKEN
+		...(process.env.QASE_TESTOPS_JEST_API_TOKEN_DISABLED
 			? [
 					[
 						'jest-qase-reporter',
