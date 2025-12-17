@@ -107,10 +107,10 @@ cleanup() {
     # Show container logs if tests failed
     if [ -n "${TEST_EXIT_CODE:-}" ] && [ "$TEST_EXIT_CODE" -ne 0 ]; then
 
-        # echo ""
-        # echo "=========================================="
-        # echo "CONTAINER LOGS (Test Failed)"
-        # echo "=========================================="
+        echo ""
+        echo "=========================================="
+        echo "CONTAINER LOGS (Test Failed)"
+        echo "=========================================="
     fi
         echo ""
         echo "ROCKET.CHAT (rc1) LOGS:"
