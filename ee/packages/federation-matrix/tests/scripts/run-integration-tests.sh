@@ -106,11 +106,12 @@ log_error() {
 cleanup() {
     # Show container logs if tests failed
     if [ -n "${TEST_EXIT_CODE:-}" ] && [ "$TEST_EXIT_CODE" -ne 0 ]; then
-        echo ""
-        echo "=========================================="
-        echo "CONTAINER LOGS (Test Failed)"
-        echo "=========================================="
 
+        # echo ""
+        # echo "=========================================="
+        # echo "CONTAINER LOGS (Test Failed)"
+        # echo "=========================================="
+    fi
         echo ""
         echo "ROCKET.CHAT (rc1) LOGS:"
         echo "----------------------------------------"
@@ -131,7 +132,7 @@ cleanup() {
 
         echo ""
         echo "=========================================="
-    fi
+    # fi
 
     if [ "$KEEP_RUNNING" = true ]; then
         log_info "Keeping Docker containers running (--keep-running flag set)"
