@@ -20,7 +20,7 @@ export class GridFSStore extends UploadFS.Store {
 		// Default options
 		options = Object.assign(
 			{
-				chunkSize: 1024 * 255,
+				chunkSize: 1024 * 1024 * 5, // 5 MiB
 				collectionName: 'uploadfs',
 			},
 			options,
