@@ -14,7 +14,7 @@
 		"lint:fix": "eslint src --fix",
 		"test": "jest",
 		"test:integration": "./tests/scripts/run-integration-tests.sh",
-		"test:federation": "jest --config jest.config.federation.ts",
+		"test:federation": "jest --config jest.config.federation.ts --verbose",
 		"testunit": "jest",
 		"typecheck": "tsc --noEmit --skipLibCheck"
 	},

@@ -331,6 +331,10 @@ if [ "$NO_TEST" = false ]; then
 
     IS_EE=true NODE_EXTRA_CA_CERTS=$(pwd)/docker-compose/traefik/certs/ca/rootCA.crt yarn test:federation
     TEST_EXIT_CODE=$?
+    if [ "$TEST_EXIT_CODE" -ne 0 ]; then
+        echo TEST_EXIT_CODE: [$TEST_EXIT_CODE]
+        log_error "Tests failed"
+    fi
 else
     log_info "No-test mode: skipping test execution"
     log_info "Services are ready and running. You can now:"
