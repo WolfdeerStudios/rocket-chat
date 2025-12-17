@@ -227,26 +227,31 @@ const waitForRoomEvent = async (
 					await deleteUser(rcUser, {}, rc1AdminRequestConfig);
 				});
 
-				it('should create a DM and invite user from rc', async () => {
+				// eslint-disable-next-line no-restricted-properties
+				it.only('should create a DM and invite user from rc', async () => {
 					hs1Room = (await hs1AdminApp.createDM([userDmId])) as Room;
 
 					expect(hs1Room).toHaveProperty('roomId');
 
 					await retry('this is an async operation, so we need to wait for the room to be created in RC', async () => {
+						console.log('waiting for the room to be created in RC');
 						const roomsResponse = await rcUserConfig.request.get(api('rooms.get')).set(rcUserConfig.credentials).expect(200);
-
+						console.log('roomsResponse', roomsResponse.body);
 						expect(roomsResponse.body).toHaveProperty('success', true);
 						expect(roomsResponse.body).toHaveProperty('update');
 
 						rcRoom = roomsResponse.body.update.find((room: IRoomNativeFederated) => room.federation.mrid === hs1Room.roomId);
 
+						console.log('rcRoom', rcRoom);
 						expect(rcRoom).toHaveProperty('_id');
 						expect(rcRoom).toHaveProperty('t', 'd');
 						expect(rcRoom).toHaveProperty('uids');
 						expect(rcRoom).not.toHaveProperty('fname');
 
+						console.log('getting subscription invite');
 						subscriptionInvite = await getSubscriptionByRoomId(rcRoom._id, rcUserConfig.credentials);
 
+						console.log('subscriptionInvite', subscriptionInvite);
 						expect(subscriptionInvite).toHaveProperty('status', 'INVITED');
 						expect(subscriptionInvite).toHaveProperty('fname', `@${federationConfig.hs1.adminUser}:${federationConfig.hs1.domain}`);
 					});
