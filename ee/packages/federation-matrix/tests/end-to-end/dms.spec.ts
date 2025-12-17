@@ -261,15 +261,16 @@ const waitForRoomEvent = async (
 
 					expect(invitedMember).toHaveProperty('membership', 'invite');
 
-					const waitForRoomEventPromise = waitForRoomEvent(hs1Room, RoomStateEvent.Members, ({ event }) => {
-						expect(event).toHaveProperty('content.membership', 'join');
-						expect(event).toHaveProperty('state_key', userDmId);
-					});
-
-					const response = await acceptRoomInvite(rcRoom._id, rcUserConfig);
-					expect(response.success).toBe(true);
-
-					await waitForRoomEventPromise;
+					await Promise.all([
+						waitForRoomEvent(hs1Room, RoomStateEvent.Members, ({ event }) => {
+							expect(event).toHaveProperty('content.membership', 'join');
+							expect(event).toHaveProperty('state_key', userDmId);
+						}),
+						(async () => {
+							const response = await acceptRoomInvite(rcRoom._id, rcUserConfig);
+							expect(response.success).toBe(true);
+						})(),
+					]);
 				});
 
 				it('should display the fname properly', async () => {
@@ -288,7 +289,7 @@ const waitForRoomEvent = async (
 						.post(api('rooms.leave'))
 						.set(rcUserConfig.credentials)
 						.send({
-							roomId: subscriptionInvite.rid,
+							roomId: rcRoom._id,
 						})
 						.expect(200);
 
