@@ -249,7 +249,10 @@ const waitForRoomEvent = async (
 						expect(rcRoom).not.toHaveProperty('fname');
 
 						console.log('getting subscription invite');
-						subscriptionInvite = await getSubscriptionByRoomId(rcRoom._id, rcUserConfig.credentials);
+						subscriptionInvite = await getSubscriptionByRoomId(rcRoom._id, rcUserConfig.credentials).catch((error) => {
+							console.log('error', error);
+							throw error;
+						});
 
 						console.log('subscriptionInvite', subscriptionInvite);
 						expect(subscriptionInvite).toHaveProperty('status', 'INVITED');

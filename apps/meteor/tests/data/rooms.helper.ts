@@ -113,23 +113,11 @@ export const deleteRoom = ({ type, roomId }: { type: ActionRoomParams['type']; r
 	actionRoom({ action: 'delete', type, roomId, overrideCredentials: credentials });
 
 export const getSubscriptionByRoomId = (roomId: IRoom['_id'], userCredentials = credentials): Promise<ISubscription> =>
-	new Promise((resolve, reject) => {
-		void request
-			.get(api('subscriptions.getOne'))
-			.set(userCredentials)
-			.query({ roomId })
-			.end((err, res) => {
-				if (err) {
-					return reject(err);
-				}
-				if (!res.body?.subscription) {
-					return reject(new Error('Subscription not found'));
-				}
-
-				resolve(res.body.subscription);
-			});
-	});
-
+	request
+		.get(api('subscriptions.getOne'))
+		.set(userCredentials)
+		.query({ roomId })
+		.then((res) => res.body.subscription);
 /**
  * Adds users to a room using the addUsersToRoom method.
  *
